@@ -1,8 +1,8 @@
-# Glance Dashboard
+# A Dashboard I Actually Enjoy Using
 
 > A one-page Glance dashboard built around aesthetics, usability, and the things I actually care about.
 
-![Dashboard Screenshot](dashboard.png)
+<img width="3576" height="2086" alt="DASHBOARD" src="https://github.com/user-attachments/assets/2c62f3f8-7a0a-4b30-ae48-a66a752dddba" />
 
 ## About
 
@@ -170,14 +170,6 @@ This is primarily a **personal configuration**, so it isn't intended to be a com
 You'll need to customize the bookmarks, URLs, API credentials, network addresses, and services to match your own setup.
 
 I also recommend keeping API keys, tokens, and passwords in environment variables rather than putting them directly into the configuration.
-
-## Screenshot
-
-The dashboard is designed around a single-page layout with three main areas:
-
-- **Left:** apps, websites, and media shortcuts
-- **Center:** search, news, trending media, sports, and calendar
-- **Right:** storage, server/network shortcuts, and a few fun metrics
 
 ## Why?
 
