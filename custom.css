@@ -1,0 +1,107 @@
+/* ───────── SERVER SECTION ───────── */
+
+.sidebar-storage {
+    margin-bottom: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.sidebar-storage .widget-content {
+    border-radius: 12px 12px 0 0 !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.sidebar-server {
+    margin-top: -1px !important;
+    border-radius: 0 0 12px 12px !important;
+}
+
+.sidebar-server .widget-content {
+    border-radius: 0 0 12px 12px !important;
+    border-top: none !important;
+    box-shadow: none !important;
+}
+
+
+/* ───────── NETWORK SECTION ───────── */
+
+.sidebar-speed {
+    margin-bottom: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.sidebar-speed .widget-content {
+    border-radius: 12px 12px 0 0 !important;
+    border-bottom: none !important;
+    margin-top: -1px !important;
+    box-shadow: none !important;
+}
+
+.sidebar-network {
+    margin-top: -1px !important;
+    border-radius: 0 !important;
+}
+
+.sidebar-network .widget-content {
+    border-radius: 0 0 12px 12px !important;
+    border-top: none !important;
+    box-shadow: none !important;
+    margin-top: -1px !important;
+}
+.sidebar-storage .widget-content {
+    padding-bottom: 8px !important;
+}
+
+.sidebar-server .widget-content {
+    padding-top: 8px !important;
+}
+
+.sidebar-speed .widget-content {
+    padding-bottom: 4px !important;
+}
+
+.sidebar-network .widget-content {
+    padding-top: 4px !important;
+}
+/* Current day in calendar */
+.home-calendar .calendar-current-date {
+    background-color: #D9A441 !important;
+    color: #1a1a1a !important;
+    border-radius: 50% !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.home-calendar .calendar {
+    margin-left: -4rem;
+    margin-right: -4rem;
+}
+.age-widget {
+  margin-top: 12px !important;
+}
+/* Hide Media from the desktop navigation */
+nav a[href="/media"] {
+  display: none !important;
+}
+/* Active Reddit tab */
+.reddit-tabs .widget-group-title-current {
+    color: #D9A441 !important;
+}
+/* Trending Media title color */
+.trending-media .color-positive {
+    color: #D9A441 !important;
+}
+/* Trending Media - rename Show More */
+.trending-media .expand-toggle-button {
+    font-size: 0 !important;
+}
+
+.trending-media .expand-toggle-button::before {
+    content: "More Trending Media" !important;
+    font-size: var(--font-size-h4) !important;
+}
