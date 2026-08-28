@@ -1,0 +1,1477 @@
+# Glance dashboard template
+# IMPORTANT:
+# Replace all YOUR_* placeholders with your own information.
+# Keep API keys/tokens in environment variables rather than putting
+# them directly into this config.
+#
+server:
+  assets-path: /app/assets
+theme:
+  custom-css-file: /assets/custom.css
+  background-color: 240 8 9
+  primary-color: 0 0 100
+  positive-color: 100 75 62
+  negative-color: 355 72 60  
+  contrast-multiplier: .9
+  disable-picker: true
+
+branding:
+  logo-url: https://i.postimg.cc/YCDNwJYX/earth.png
+  favicon-url: https://i.postimg.cc/YCDNwJYX/earth.png
+  hide-footer: true
+pages:
+  - name: Home
+    width: wide
+    hide-desktop-navigation: false
+    # Optionally, if you only have a single page you can hide the desktop navigation for a cleaner look
+    # hide-desktop-navigation: true
+    columns:
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: My Dashboard
+            hide-header: true
+            css-class: sidebar-bookmarks
+            groups:
+
+              # ─────────────────────────────
+              # 📋 PRODUCTIVITY
+              # ─────────────────────────────
+
+              - title: Productivity
+                color: 210 70 55
+                links:
+                  - title: ChatGPT
+                    url: https://chatgpt.com/
+                    icon: https://i.postimg.cc/Kcfhy46d/00-chatgpt.png
+
+                  - title: Gmail
+                    url: https://mail.google.com/
+                    icon: https://i.postimg.cc/HsYXvPmz/00-gmail.png
+
+                  - title: Drive
+                    url: https://drive.google.com/drive/u/1/home
+                    icon: https://i.postimg.cc/D0bD9yL6/00-google-drive.png
+
+                  - title: Documents
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/Hk7NjLNk/00-notes.png                    
+
+                  - title: PDF Editor
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/kXcNH7SD/0-pdf.png                        
+
+                  - title: Budget
+                    url: https://app.ynab.com/
+                    icon: https://i.postimg.cc/cHwZYSLD/00-ynab.png  
+
+                  - title: Chase
+                    url: https://www.chase.com/
+                    icon: https://i.postimg.cc/xCMYH21y/00-chase.png  
+
+                  - title: College
+                    url: https://yourcollege.edu/
+                    icon: https://i.postimg.cc/J7xCWGwC/00-lavc.png                    
+
+              # ─────────────────────────────
+              # 🎬 PERSONAL
+              # ─────────────────────────────
+
+              - title: Personal
+                color: 160 55 50
+                links:
+                  - title: YouTube
+                    url: https://www.youtube.com/
+                    icon: https://i.postimg.cc/x8QQ34Xv/00-youtube.png
+
+                  - title: Reddit
+                    url: https://www.reddit.com/
+                    icon: https://i.postimg.cc/PxYhZj5y/00-reddit.png
+
+                  - title: Facebook
+                    url: https://www.facebook.com/
+                    icon: https://i.postimg.cc/jj0jmLNb/00-facebook.png
+
+                  - title: Photos
+                    url: https://photos.google.com/
+                    icon: https://i.postimg.cc/Rhn8kVKG/00-google-photos.png
+
+                  - title: Stash
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/sDpmCMHh/000-stash.png 
+
+                  - title: Downloader
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/d3y9SfCd/20-metube.png
+
+                  - title: Audiobooks
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/fWr5XNms/00-audiobooks.png                   
+
+              - title: Media
+                color: 25 75 55
+                links:
+                  - title: Plex
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/ZKdPT6XY/0-plex.png
+
+                  - title: Movies
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/qM3ck2WM/0-movies.png
+
+                  - title: Shows
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/X7CKV9tv/0-tv.png
+
+                  - title: SABnzbd
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/VLC9YX2k/0-sab.png
+
+                  - title: Torrents
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/65vV9CFq/5-torrents.png
+
+                  - title: Requests
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/4N9vJpjn/6-requests.png
+
+                  - title: Posters
+                    url: https://theposterdb.com/
+                    icon: https://i.postimg.cc/k4WV0y2X/7a-posters.png
+
+                  - title: Antenna
+                    url: http://YOUR_SERVICE_IP:80
+                    icon: https://i.postimg.cc/tCxdXF8s/8-antenna.png                    
+
+      - size: full
+        widgets:
+
+          # SEARCH — FULL WIDTH
+          - type: search
+            title: search
+            hide-header: true
+            search-engine: google
+            autofocus: true
+
+          - type: split-column
+            widgets:
+
+              - type: group
+                css-class: reddit-tabs
+                widgets:
+                  - type: reddit
+                    subreddit: all
+                    show-thumbnails: true
+                    limit: 4
+
+                  - type: reddit
+                    subreddit: news
+                    show-thumbnails: true
+                    limit: 4
+
+                  - type: reddit
+                    subreddit: newtoems
+                    show-thumbnails: true
+                    limit: 4
+
+                  - type: reddit
+                    subreddit: firefighting
+                    show-thumbnails: true
+                    limit: 4
+
+              - type: custom-api
+                title: Trending Media
+                css-class: trending-media
+                hide-header: true
+                title-url: ${OVERSEERR_URL}/discover/trending    # trending, movies, or tv
+                url: ${OVERSEERR_URL}/api/v1/discover/trending   # trending, movies, or tv
+                cache: 15m
+                headers:
+                  accept: "application/json"
+                  x-api-key: ${OVERSEERR_API_KEY}
+                parameters:
+                  language: "en" # this can be changed to other languages if desired
+                  page: "1"
+                options:
+                  show-media-type: true # set to false to hide the "| TV" or "| Movie" suffix
+                  show-media-desc: true # set to false to hide the media's summary
+                template: |
+                  {{ $showMediaType := .Options.BoolOr "show-media-type" true }}
+                  {{ $showMediaDesc := .Options.BoolOr "show-media-desc" true }}
+
+                  {{ if eq .Response.StatusCode 200 }}
+                    {{ $items := .JSON.Array "results" }}
+                    {{ if gt (len $items) 0 }}
+                      <ul class="list list-gap-10 collapsible-container" data-collapse-after="3">
+                      {{ range $items }}
+                        <li class="flex items-start gap-10 thumbnail-container thumbnail-parent">
+                          {{ $mediaType := .String "mediaType" }}
+                          {{ $mediaTitle := "" }}
+                          {{ $mediaTypeUpper := "" }}
+                          {{ if eq $mediaType "movie" }} {{ $mediaTitle = .String "title" }} {{ $mediaTypeUpper = "Movie" }}{{ else }}{{ $mediaTitle = .String "name" }} {{ $mediaTypeUpper = "TV" }}{{ end }}
+                          {{ $overseerrUrl := concat "${OVERSEERR_URL}" "/" $mediaType "/" ( .String "id" ) }}
+                          {{ $tmdbUrl := concat "https://www.themoviedb.org" "/" $mediaType "/" ( .String "id" ) }}
+                          <a href={{ $overseerrUrl }} target="_blank">
+                          <img src={{ concat "https://image.tmdb.org/t/p/w300" (.String "posterPath") }} style="border-radius: 5px; min-width: 5rem; max-width: 5rem;" class="card">
+                          </a>
+                          <div class="flex-1" style="padding-right: 5px;">
+                            <p class="color-positive size-h4 text-truncate-2-lines margin-top-5" title={{ $mediaTitle }}><a href={{ $overseerrUrl }} target="_blank">{{ $mediaTitle }}</p>
+                            <p class="size-h4" title="TMDB Rating"><a href={{ $tmdbUrl }} target="_blank">TMDB: {{ mul (.Float "voteAverage") 10 | toInt }}% {{ if $showMediaType }}| {{ $mediaTypeUpper }}{{ end }}</a></p>
+                            {{ if $showMediaDesc }}<p class="color-subdue size-h4 text-truncate-2-lines" title={{ .String "overview" }}>{{ .String "overview" }}</p>{{ end }}
+                          </div>
+                        </li>
+                      {{ end }}
+                      </ul>
+                    {{ else }}
+                      <details style="margin-top:0.5rem">
+                        <summary> Raw JSON:</summary>
+                        <pre stye="font-size:10px">
+                    {{ (printf "%+v" .JSON) }}
+                        </pre>
+                      </details>
+                    {{ end }}
+                  {{ end }}
+
+          # SPLIT — TWO COLUMNS
+    # SPLIT — TWO COLUMNS
+          - type: split-column
+            widgets:
+
+              - type: custom-api
+                title: CHICAGO BEARS
+                hide-header: true
+                cache: 30m
+                template: |
+                  {{
+                    $preseason := newRequest "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/chi/schedule"
+                      | withParameter "season" "2026"
+                      | withParameter "seasontype" "1"
+                      | getResponse
+                  }}
+
+                  {{
+                    $regular := newRequest "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/chi/schedule"
+                      | withParameter "season" "2026"
+                      | withParameter "seasontype" "2"
+                      | getResponse
+                  }}
+
+                  {{ $preGame := index ($preseason.JSON.Array "events") 0 }}
+
+                  {{ range $preseason.JSON.Array "events" }}
+                    {{ if not (.Bool "competitions.0.status.type.completed") }}
+                      {{ $preGame = . }}
+                      {{ break }}
+                    {{ end }}
+                  {{ end }}
+
+                  {{ $regGame1 := index ($regular.JSON.Array "events") 0 }}
+                  {{ $regGame2 := index ($regular.JSON.Array "events") 1 }}
+                  {{ $regGame3 := index ($regular.JSON.Array "events") 2 }}
+
+                  {{ $found := 0 }}
+
+                  {{ range $regular.JSON.Array "events" }}
+                    {{ if not (.Bool "competitions.0.status.type.completed") }}
+
+                      {{ if eq $found 0 }}
+                        {{ $regGame1 = . }}
+                      {{ else if eq $found 1 }}
+                        {{ $regGame2 = . }}
+                      {{ else if eq $found 2 }}
+                        {{ $regGame3 = . }}
+                      {{ end }}
+
+                      {{ $found = add $found 1 }}
+
+                    {{ end }}
+                  {{ end }}
+
+                  {{ $preCompetition := index ($preGame.Array "competitions") 0 }}
+                  {{ $preCompetitors := $preCompetition.Array "competitors" }}
+                  {{ $preHome := index $preCompetitors 0 }}
+                  {{ $preAway := index $preCompetitors 1 }}
+
+                  {{ $regCompetition1 := index ($regGame1.Array "competitions") 0 }}
+                  {{ $regCompetitors1 := $regCompetition1.Array "competitors" }}
+                  {{ $regHome1 := index $regCompetitors1 0 }}
+                  {{ $regAway1 := index $regCompetitors1 1 }}
+
+                  {{ $regCompetition2 := index ($regGame2.Array "competitions") 0 }}
+                  {{ $regCompetitors2 := $regCompetition2.Array "competitors" }}
+                  {{ $regHome2 := index $regCompetitors2 0 }}
+                  {{ $regAway2 := index $regCompetitors2 1 }}
+
+                  {{ $preDetail := $preCompetition.String "status.type.shortDetail"
+                    | replaceAll " EDT" ""
+                    | replaceAll " EST" ""
+                  }}
+
+                  {{ $regDetail1 := $regCompetition1.String "status.type.shortDetail"
+                    | replaceAll " EDT" ""
+                    | replaceAll " EST" ""
+                  }}
+
+                  {{ $regDetail2 := $regCompetition2.String "status.type.shortDetail"
+                    | replaceAll " EDT" ""
+                    | replaceAll " EST" ""
+                  }}
+
+                  {{ $preTime := $preDetail | parseTime "1/2 - 3:04 PM" }}
+                  {{ $regTime1 := $regDetail1 | parseTime "1/2 - 3:04 PM" }}
+                  {{ $regTime2 := $regDetail2 | parseTime "1/2 - 3:04 PM" }}
+
+                  {{ $prePacific := $preTime.Add (duration "-3h") }}
+                  {{ $regPacific1 := $regTime1.Add (duration "-3h") }}
+                  {{ $regPacific2 := $regTime2.Add (duration "-3h") }}
+
+                  <style>
+                    .bears-schedule {
+                      display: flex;
+                      flex-direction: column;
+                      width: 100%;
+                    }
+
+                    .bears-game {
+                      display: grid;
+                      grid-template-columns: minmax(0, 1fr) 155px minmax(0, 1fr);
+                      align-items: center;
+                      min-height: 82px;
+                      padding: 8px 4px;
+                      box-sizing: border-box;
+                    }
+
+                    .bears-game + .bears-game {
+                      border-top: 1px solid var(--color-separator);
+                    }
+
+                    .bears-team {
+                      display: flex;
+                      align-items: center;
+                      gap: 9px;
+                      min-width: 0;
+                    }
+
+                    .bears-team-away {
+                      justify-content: flex-end;
+                    }
+
+                    .bears-logo {
+                      width: 38px;
+                      height: 38px;
+                      object-fit: contain;
+                      flex-shrink: 0;
+                    }
+
+                    .bears-team-name {
+                      font-size: 16px;
+                      font-weight: 700;
+                      color: rgba(255,255,255,.80);
+                      letter-spacing: .02em;
+                      white-space: nowrap;
+                      overflow: visible;
+                    }
+
+                    .bears-center {
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      justify-content: center;
+                      min-height: 58px;
+                      padding: 0 12px;
+                      box-sizing: border-box;
+                      text-align: center;
+                    }
+
+                    .bears-week {
+                      font-size: 14px;
+                      font-weight: 700;
+                      letter-spacing: .05em;
+                      opacity: 1;
+                    }
+
+                    .bears-time {
+                      font-size: 14px;
+                      font-weight: 700;
+                      color: rgba(255,255,255,.80);
+                      margin-top: 12px;
+                      white-space: nowrap;
+                    }
+
+                    @media (max-width: 700px) {
+                      .bears-game {
+                        grid-template-columns: minmax(0, 1fr) 135px minmax(0, 1fr);
+                        padding: 7px 2px;
+                        min-height: 74px;
+                      }
+
+                      .bears-logo {
+                        width: 32px;
+                        height: 32px;
+                      }
+
+                      .bears-team {
+                        gap: 6px;
+                      }
+
+                      .bears-team-name {
+                        font-size: 14px;
+                      }
+
+                      .bears-center {
+                        min-height: 52px;
+                      }
+
+                      .bears-time {
+                        font-size: 14px;
+                      }
+
+                      .bears-week {
+                        font-size: 10px;
+                      }
+                    }
+                  </style>
+
+                  <div class="bears-schedule">
+
+                    <!-- CURRENT / UPCOMING GAME -->
+
+                    <div class="bears-game">
+
+                      <div class="bears-team">
+
+                        <img
+                          class="bears-logo"
+                          src="{{ $preHome.String "team.logos.0.href" }}"
+                        >
+
+                        <div class="bears-team-name">
+                          {{ $preHome.String "team.shortDisplayName" }}
+                        </div>
+
+                      </div>
+
+                      <div class="bears-center">
+
+                        <div class="bears-week">
+                          PRESEASON
+                        </div>
+
+                        <div class="bears-time">
+                          {{ $prePacific.Format "Jan 2 · 3:04 PM" }}
+                        </div>
+
+                      </div>
+
+                      <div class="bears-team bears-team-away">
+
+                        <div class="bears-team-name">
+                          {{ $preAway.String "team.shortDisplayName" }}
+                        </div>
+
+                        <img
+                          class="bears-logo"
+                          src="{{ $preAway.String "team.logos.0.href" }}"
+                        >
+
+                      </div>
+
+                    </div>
+
+
+                    <!-- NEXT GAME -->
+
+                    <div class="bears-game">
+
+                      <div class="bears-team">
+
+                        <img
+                          class="bears-logo"
+                          src="{{ $regHome1.String "team.logos.0.href" }}"
+                        >
+
+                        <div class="bears-team-name">
+                          {{ $regHome1.String "team.shortDisplayName" }}
+                        </div>
+
+                      </div>
+
+                      <div class="bears-center">
+
+                        <div class="bears-week">
+                          WEEK {{ $regGame1.String "week.number" }}
+                        </div>
+
+                        <div class="bears-time">
+                          {{ $regPacific1.Format "Jan 2 · 3:04 PM" }}
+                        </div>
+
+                      </div>
+
+                      <div class="bears-team bears-team-away">
+
+                        <div class="bears-team-name">
+                          {{ $regAway1.String "team.shortDisplayName" }}
+                        </div>
+
+                        <img
+                          class="bears-logo"
+                          src="{{ $regAway1.String "team.logos.0.href" }}"
+                        >
+
+                      </div>
+
+                    </div>
+
+
+                    <!-- GAME AFTER NEXT -->
+
+                    <div class="bears-game">
+
+                      <div class="bears-team">
+
+                        <img
+                          class="bears-logo"
+                          src="{{ $regHome2.String "team.logos.0.href" }}"
+                        >
+
+                        <div class="bears-team-name">
+                          {{ $regHome2.String "team.shortDisplayName" }}
+                        </div>
+
+                      </div>
+
+                      <div class="bears-center">
+
+                        <div class="bears-week">
+                          WEEK {{ $regGame2.String "week.number" }}
+                        </div>
+
+                        <div class="bears-time">
+                          {{ $regPacific2.Format "Jan 2 · 3:04 PM" }}
+                        </div>
+
+                      </div>
+
+                      <div class="bears-team bears-team-away">
+
+                        <div class="bears-team-name">
+                          {{ $regAway2.String "team.shortDisplayName" }}
+                        </div>
+
+                        <img
+                          class="bears-logo"
+                          src="{{ $regAway2.String "team.logos.0.href" }}"
+                        >
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+              - type: calendar
+                title: calendar
+                hide-header: true
+                first-day-of-week: monday
+                css-class: home-calendar
+
+          - type: custom-api
+            title: Age
+            hide-header: true
+            body-type: string
+            skip-json-validation: true
+            cache: 1m
+            css-class: age-widget
+            template: |           
+              {{ $now := now }}
+
+              {{ $textSize := "14px" }}
+
+              {{/* Your birthday: April 22, 1998 at 3:03 PM Central Time */}}
+              {{ $birth := parseTime "2006-01-02T15:04:05-07:00" "1998-04-22T15:03:00-05:00" }}
+
+              {{/* This year's birthday */}}
+              {{ $thisYear := $now.Year }}
+              {{ $birthdayString := printf "%04d-04-22T15:03:00-05:00" $thisYear }}
+              {{ $birthdayThisYear := parseTime "2006-01-02T15:04:05-07:00" $birthdayString }}
+
+              {{/* Determine current age and birthday */}}
+              {{ $age := sub $now.Year $birth.Year }}
+              {{ $birthday := $birthdayThisYear }}
+
+              {{ if $now.Before $birthdayThisYear }}
+                {{ $age = sub $age 1 }}
+
+                {{ $lastYear := sub $now.Year 1 }}
+                {{ $birthdayString = printf "%04d-04-22T15:03:00-05:00" $lastYear }}
+                {{ $birthday = parseTime "2006-01-02T15:04:05-07:00" $birthdayString }}
+              {{ end }}
+
+              {{/* Next birthday */}}
+              {{ $nextYear := add $birthday.Year 1 }}
+              {{ $nextBirthdayString := printf "%04d-04-22T15:03:00-05:00" $nextYear }}
+              {{ $nextBirthday := parseTime "2006-01-02T15:04:05-07:00" $nextBirthdayString }}
+
+              {{/* Progress through current age */}}
+              {{ $elapsedDuration := $now.Sub $birthday }}
+              {{ $totalDuration := $nextBirthday.Sub $birthday }}
+
+              {{ $elapsedSeconds := $elapsedDuration.Seconds }}
+              {{ $totalSeconds := $totalDuration.Seconds }}
+
+              {{ $ageProgress := div (mul $elapsedSeconds 100.0) $totalSeconds }}
+
+              {{/* Start with birthday = 0 months */}}
+              {{ $months := 0 }}
+              {{ $monthStart := $birthday }}
+
+              {{/* May 22 */}}
+              {{ $anniversary := parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-05-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 1 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* June 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-06-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 2 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* July 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-07-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 3 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* August 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-08-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 4 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* September 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-09-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 5 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* October 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-10-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 6 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* November 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-11-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 7 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* December 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-12-22T15:03:00-05:00" $birthday.Year) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 8 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* January 22 */}}
+              {{ $nextYearJanuary := add $birthday.Year 1 }}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-01-22T15:03:00-05:00" $nextYearJanuary) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 9 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* February 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-02-22T15:03:00-05:00" $nextYearJanuary) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 10 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* March 22 */}}
+              {{ $anniversary = parseTime "2006-01-02T15:04:05-07:00" (printf "%04d-03-22T15:03:00-05:00" $nextYearJanuary) }}
+              {{ if not ($now.Before $anniversary) }}
+                {{ $months = 11 }}
+                {{ $monthStart = $anniversary }}
+              {{ end }}
+
+              {{/* Calculate remaining days, hours and minutes */}}
+              {{ $remainingDuration := $now.Sub $monthStart }}
+              {{ $remaining := toInt $remainingDuration.Seconds }}
+
+              {{ $days := div $remaining 86400 }}
+              {{ $remaining = mod $remaining 86400 }}
+
+              {{ $hours := div $remaining 3600 }}
+              {{ $remaining = mod $remaining 3600 }}
+
+              {{ $minutes := div $remaining 60 }}
+
+              <div style="text-align: center;">
+                <div style="
+                  position: relative;
+                  width: 100%;
+                  height: 15px;
+                  background: rgba(255,255,255,.12);
+                  border: 0px solid gray;
+                  border-radius: 10px;
+                  overflow: hidden;
+                ">
+                  <div style="
+                    height: 100%;
+                    width: {{ $ageProgress }}%;
+                    background: #22C55E;
+                  "></div>
+
+                  <div style="
+                    position: absolute;
+                    top: 0;
+                    left: calc({{ $ageProgress }}% - 2px);
+                    width: 4px;
+                    height: 100%;
+                    background: white;
+                  "></div>
+                </div>
+
+                <div style="
+                  margin-top: 14px;
+                  font-size: {{ $textSize }};
+                ">
+                  You are currently {{ $age }} years, {{ $months }} months, {{ $days }} days, {{ $hours }} hours, and {{ $minutes }} minutes old
+                </div>
+              </div>                  
+
+      - size: small
+        widgets:
+
+          - type: custom-api
+            title: Year
+            hide-header: true
+            body-type: string
+            skip-json-validation: true
+            cache: 1m
+            template: |
+              {{ $localTime := now }}
+
+              {{ $textSize := "14px" }}
+
+              {{ $secondsToday := add (mul $localTime.Hour 3600) (mul $localTime.Minute 60) | add $localTime.Second }}
+              {{ $dayOfYear := $localTime.YearDay }}
+              {{ $secondsElapsed := add (mul (sub $dayOfYear 1) 86400) $secondsToday }}
+
+              {{ $totalSecondsInYear := mul 365 86400 }}
+              {{ $yearProgress := div (mul $secondsElapsed 100.0) $totalSecondsInYear }}
+
+              <div style="text-align: center;">
+                <div style="
+                  position: relative;
+                  width: 100%;
+                  height: 15px;
+                  background: rgba(255,255,255,.12);
+                  border: 0px solid gray;
+                  border-radius: 10px;
+                  overflow: hidden;
+                ">
+                  <div style="
+                    height: 100%;
+                    width: {{ $yearProgress }}%;
+                    background: #1e68f7;
+                  "></div>
+
+                  <div style="
+                    position: absolute;
+                    top: 0;
+                    left: calc({{ $yearProgress }}% - 2px);
+                    width: 4px;
+                    height: 100%;
+                    background: white;
+                  "></div>
+                </div>
+
+                <div style="margin-top: 14px; font-size: {{ $textSize }};">
+                  {{ printf "%.0f" $yearProgress }}% of the year has passed
+                </div>
+              </div>
+  
+          - type: custom-api
+            cache: 5m
+            title: Server
+            css-class: sidebar-storage
+            hide-header: true
+            options:
+              nas-ip: YOUR_NAS_IP
+              nas-port: 5001
+              username: YOUR_USERNAME
+              password: YOUR_PASSWORD
+            template: |
+              {{ $baseUrl := concat "http://" (.Options.StringOr "nas-ip" "127.0.0.1") ":" (.Options.StringOr "nas-port" "5000") "/webapi/entry.cgi" }}
+
+              {{ $auth := newRequest $baseUrl
+                  | withParameter "api" "SYNO.API.Auth"
+                  | withParameter "version" "6"
+                  | withParameter "method" "login"
+                  | withParameter "account" (.Options.StringOr "username" "admin")
+                  | withParameter "passwd" (.Options.StringOr "password" "admin")
+                  | withParameter "session" "FileStation"
+                  | withParameter "format" "sid"
+                  | getResponse
+              }}
+
+              {{ $sid := $auth.JSON.String "data.sid" }}
+
+              {{ $storage := newRequest $baseUrl
+                  | withParameter "api" "SYNO.Core.System"
+                  | withParameter "method" "info"
+                  | withParameter "type" "storage"
+                  | withParameter "version" "1"
+                  | withParameter "_sid" $sid
+                  | getResponse
+              }}
+
+              {{ if eq $storage.Response.StatusCode 200 }}
+
+                {{ $volInfo := index ($storage.JSON.Array "data.vol_info") 0 }}
+                {{ $total := $volInfo.Float "total_size" }}
+                {{ $used := $volInfo.Float "used_size" }}
+
+                {{ $usedPercent := mul (div $used $total) 100 | toInt }}
+                {{ $freePercent := sub 100 $usedPercent }}
+
+                {{ $usedTB := div $used 1099511627776 }}
+                {{ $totalTB := div $total 1099511627776 }}
+                {{ $freeTB := sub $totalTB $usedTB }}
+
+                <div style="width:100%;">
+
+                  <!-- Labels -->
+                  <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-bottom:8px;
+                    font-size:15px;
+                    font-weight:600;
+                  ">
+                    <div>
+                      <span style="color:#ff6b35;">USED</span>
+                      <span style="color:#ff6b35; margin-left:5px;">{{ $usedPercent }}%</span>
+                    </div>
+
+                    <div>
+                      <span style="color:#ffffff;">{{ $freePercent }}%</span>
+                      <span style="color:rgba(255,255,255,.55); margin-left:5px;">LEFT</span>
+                    </div>
+                  </div>
+
+                  <!-- Storage Bar -->
+                  <div style="
+                    display:flex;
+                    width:100%;
+                    height:14px;
+                    border-radius:7px;
+                    overflow:hidden;
+                    position:relative;
+                    background:rgba(255,255,255,.12);
+                  ">
+
+                    <!-- Used -->
+                    <div style="
+                      width:{{ $usedPercent }}%;
+                      height:100%;
+                      background:#ff6b35;
+                    "></div>
+
+                    <!-- Free -->
+                    <div style="
+                      width:{{ $freePercent }}%;
+                      height:100%;
+                      background:rgba(255,255,255,.18);
+                    "></div>
+
+                    <!-- Divider -->
+                    <div style="
+                      position:absolute;
+                      left:calc({{ $usedPercent }}% - 2px);
+                      top:-2px;
+                      width:4px;
+                      height:18px;
+                      background:#ffffff;
+                      border-radius:4px;
+                    "></div>
+
+                  </div>
+
+                  <!-- Capacity Labels -->
+                  <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    margin-top:8px;
+                    font-size:14px;
+                    font-weight:500;
+                  ">
+                    <span style="color:rgba(255,255,255,.65);">
+                      {{ $usedTB | printf "%.2f" }}TB
+                    </span>
+
+                    <span style="color:rgba(255,255,255,.65);">
+                      {{ $totalTB | printf "%.2f" }}TB
+                    </span>
+                  </div>
+
+                </div>
+
+              {{ else }}
+                <p class="color-negative">Failed to fetch storage data</p>
+              {{ end }} 
+
+          - type: bookmarks
+            title: Bookmarks
+            hide-header: true
+            css-class: sidebar-server
+            groups:
+
+              # ─────────────────────────────
+              # 📋 SERVER
+              # ─────────────────────────────
+
+              - title: ""
+                color: 275 60 55
+                links:
+
+                  - title: NAS
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/HkJbSX9d/9-nas.png
+
+                  - title: SSH
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/2SqnHh7C/10-ssh.png
+
+                  - title: Code
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/CxZbvksY/11-code.png
+
+                  - title: Portainer
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/RZ3wPKLS/12-portainer.png
+
+                  - title: File Browser
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/K8Kt9BDv/13-file-browser.png
+
+
+          - type: custom-api
+            cache: 1h
+            title: Network
+            hide-header: true
+            title-url: ${SPEEDTEST_URL}
+            url: ${SPEEDTEST_URL}/api/v1/results/latest
+            headers:
+              Authorization: Bearer ${SPEEDTEST_TRACKER_API_TOKEN}
+              Accept: application/json
+            subrequests:
+              stats:
+                url: ${SPEEDTEST_URL}/api/v1/stats
+                headers:
+                  Authorization: Bearer ${SPEEDTEST_TRACKER_API_TOKEN}
+                  Accept: application/json
+            options:
+              showPercentageDiff: true
+            template: |
+              {{ $showPercentage := .Options.BoolOr "showPercentageDiff" true }}
+
+              {{ $stats := .Subrequest "stats" }}
+              <div class="flex justify-between text-center margin-block-3">
+              <div>
+                  {{ $downloadChange := percentChange (.JSON.Float "data.download_bits") ($stats.JSON.Float "data.download.avg_bits")
+                  }}
+                  {{ if $showPercentage }}
+                  <div
+                  class="size-small {{ if gt $downloadChange 0.0 }}color-positive{{ else if lt $downloadChange 0.0 }}color-negative{{ else }}color-primary{{ end }}"
+                  style="display: inline-flex; align-items: center;">
+                  {{ $downloadChange | printf "%+.1f%%" }}
+                  {{ if gt $downloadChange 0.0 }}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                      style="height: 1em; margin-left: 0.25em;" class="size-4">
+                      <path fill-rule="evenodd"
+                      d="M9.808 4.057a.75.75 0 0 1 .92-.527l3.116.849a.75.75 0 0 1 .528.915l-.823 3.121a.75.75 0 0 1-1.45-.382l.337-1.281a23.484 23.484 0 0 0-3.609 3.056.75.75 0 0 1-1.07.01L6 8.06l-3.72 3.72a.75.75 0 1 1-1.06-1.061l4.25-4.25a.75.75 0 0 1 1.06 0l1.756 1.755a25.015 25.015 0 0 1 3.508-2.85l-1.46-.398a.75.75 0 0 1-.526-.92Z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  {{ else if lt $downloadChange 0.0 }}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                      style="height: 1em; margin-left: 0.25em;" class="size-4">
+                      <path fill-rule="evenodd"
+                      d="M1.22 4.22a.75.75 0 0 1 1.06 0L6 7.94l2.761-2.762a.75.75 0 0 1 1.158.12 24.9 24.9 0 0 1 2.718 5.556l.729-1.261a.75.75 0 0 1 1.299.75l-1.591 2.755a.75.75 0 0 1-1.025.275l-2.756-1.591a.75.75 0 1 1 .75-1.3l1.097.634a23.417 23.417 0 0 0-1.984-4.211L6.53 9.53a.75.75 0 0 1-1.06 0L1.22 5.28a.75.75 0 0 1 0-1.06Z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  {{ end }}
+                  </div>
+                  {{ end }}
+                  <div class="color-highlight size-h3">{{ .JSON.Float "data.download_bits" | mul 0.000001 | printf "%.1f" }}</div>
+                  <div class="size-h6">DOWNLOAD</div>
+              </div>
+              <div>
+                  {{ $uploadChange := percentChange (.JSON.Float "data.upload_bits") ($stats.JSON.Float "data.upload.avg_bits") }}
+                  {{ if $showPercentage }}
+                  <div
+                  class="size-small {{ if gt $uploadChange 0.0 }}color-positive{{ else if lt $uploadChange 0.0 }}color-negative{{ else }}color-primary{{ end }}"
+                  style="display: inline-flex; align-items: center;">
+                  {{ $uploadChange | printf "%+.1f%%" }}
+                  {{ if gt $uploadChange 0.0 }}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                      style="height: 1em; margin-left: 0.25em;" class="size-4">
+                      <path fill-rule="evenodd"
+                      d="M9.808 4.057a.75.75 0 0 1 .92-.527l3.116.849a.75.75 0 0 1 .528.915l-.823 3.121a.75.75 0 0 1-1.45-.382l.337-1.281a23.484 23.484 0 0 0-3.609 3.056.75.75 0 0 1-1.07.01L6 8.06l-3.72 3.72a.75.75 0 1 1-1.06-1.061l4.25-4.25a.75.75 0 0 1 1.06 0l1.756 1.755a25.015 25.015 0 0 1 3.508-2.85l-1.46-.398a.75.75 0 0 1-.526-.92Z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  {{ else if lt $uploadChange 0.0 }}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                      style="height: 1em; margin-left: 0.25em;" class="size-4">
+                      <path fill-rule="evenodd"
+                      d="M1.22 4.22a.75.75 0 0 1 1.06 0L6 7.94l2.761-2.762a.75.75 0 0 1 1.158.12 24.9 24.9 0 0 1 2.718 5.556l.729-1.261a.75.75 0 0 1 1.299.75l-1.591 2.755a.75.75 0 0 1-1.025.275l-2.756-1.591a.75.75 0 1 1 .75-1.3l1.097.634a23.417 23.417 0 0 0-1.984-4.211L6.53 9.53a.75.75 0 0 1-1.06 0L1.22 5.28a.75.75 0 0 1 0-1.06Z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  {{ end }}
+                  </div>
+                  {{ end }}
+                  <div class="color-highlight size-h3">{{ .JSON.Float "data.upload_bits" | mul 0.000001 | printf "%.1f" }}</div>
+                  <div class="size-h6">UPLOAD</div>
+              </div>
+              <div>
+                  {{ $pingChange := percentChange (.JSON.Float "data.ping") ($stats.JSON.Float "data.ping.avg") }}
+                  {{ if $showPercentage }}
+                  <div
+                  class="size-small {{ if gt $pingChange 0.0 }}color-negative{{ else if lt $pingChange 0.0 }}color-positive{{ else }}color-primary{{ end }}"
+                  style="display: inline-flex; align-items: center;">
+                  {{ $pingChange | printf "%+.1f%%" }}
+                  {{ if lt $pingChange 0.0 }}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                      style="height: 1em; margin-left: 0.25em;" class="size-4">
+                      <path fill-rule="evenodd"
+                      d="M1.22 4.22a.75.75 0 0 1 1.06 0L6 7.94l2.761-2.762a.75.75 0 0 1 1.158.12 24.9 24.9 0 0 1 2.718 5.556l.729-1.261a.75.75 0 0 1 1.299.75l-1.591 2.755a.75.75 0 0 1-1.025.275l-2.756-1.591a.75.75 0 1 1 .75-1.3l1.097.634a23.417 23.417 0 0 0-1.984-4.211L6.53 9.53a.75.75 0 0 1-1.06 0L1.22 5.28a.75.75 0 0 1 0-1.06Z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  {{ else if gt $pingChange 0.0 }}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                      style="height: 1em; margin-left: 0.25em;" class="size-4">
+                      <path fill-rule="evenodd"
+                      d="M9.808 4.057a.75.75 0 0 1 .92-.527l3.116.849a.75.75 0 0 1 .528.915l-.823 3.121a.75.75 0 0 1-1.45-.382l.337-1.281a23.484 23.484 0 0 0-3.609 3.056.75.75 0 0 1-1.07.01L6 8.06l-3.72 3.72a.75.75 0 1 1-1.06-1.061l4.25-4.25a.75.75 0 0 1 1.06 0l1.756 1.755a25.015 25.015 0 0 1 3.508-2.85l-1.46-.398a.75.75 0 0 1-.526-.92Z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  {{ end }}
+                  </div>
+                  {{ end }}
+                  <div class="color-highlight size-h3">{{ .JSON.Float "data.ping" | printf "%.0f ms" }}</div>
+                  <div class="size-h6">PING</div>
+              </div>
+              </div>      
+
+          - type: bookmarks
+            title: Bookmarks
+            hide-header: true
+            css-class: sidebar-network
+            groups:
+            
+              # ─────────────────────────────
+              # 🎬 NETWORK
+              # ─────────────────────────────
+
+              - title: ""
+                color: 45 75 55
+                links:
+                  - title: Router
+                    url: http://YOUR_ROUTER_IP/
+                    icon: https://i.postimg.cc/C5CZXXGM/21.png
+
+                  - title: Smart Home
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/wM5tZZXq/22.png
+
+                  - title: Domains
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/PrxhB0zg/26.png
+
+                  - title: Authenticator
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/T3ZgB1tR/17-authentik.png
+
+                  - title: Passwords
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/L5FYy21g/24.png
+
+                  - title: Ad Blocker
+                    url: https://your-service.example.com/
+                    icon: https://i.postimg.cc/wM5tZZXT/25.png
+
+          - type: custom-api
+            title: Media Server
+            hide-header: true
+            cache: 2m
+            options:
+              media-server: "plex"
+              base-url: ${PLEX_URL}
+              api-key: ${PLEX_TOKEN}
+              small-column: true
+              compact: false
+              play-state: "indicator"
+              show-thumbnail: true
+              full-thumbnail: false
+              show-paused: true
+              show-progress-bar: true
+              show-progress-info: true
+              time-format: "03:04"
+            template: |
+              {{ $mediaServer := .Options.StringOr "media-server" "" }}
+              {{ $baseURL := .Options.StringOr "base-url" "" }}
+              {{ $apiKey := .Options.StringOr "api-key" "" }}
+
+              {{ define "errorMsg" }}
+                <div class="widget-error-header">
+                  <div class="color-negative size-h3">ERROR</div>
+                  <svg class="widget-error-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"></path>
+                  </svg>
+                </div>
+                <p class="break-all">{{ . }}</p>
+              {{ end }}
+
+              {{ if or
+                (eq $mediaServer "")
+                (eq $baseURL "")
+                (eq $apiKey "")
+              }}
+                {{ template "errorMsg" "Some required options are not set" }}
+              {{ else }}
+
+              {{ $isSmallColumn := .Options.BoolOr "small-column" false }}
+              {{ $isCompact := .Options.BoolOr "compact" true }}
+              {{ $playState := .Options.StringOr "play-state" "indicator" }}
+              {{ $showThumbnail := .Options.BoolOr "show-thumbnail" false }}
+              {{ $fullThumbnail := .Options.BoolOr "full-thumbnail" false }}
+              {{ $showPaused := .Options.BoolOr "show-paused" false }}
+              {{ $showProgressBar := .Options.BoolOr "show-progress-bar" false }}
+              {{ $showProgressInfo := .Options.BoolOr "show-progress-info" true }}
+              {{ $timeFormat := .Options.StringOr "time-format" "15:04" }}
+
+              {{ $userID := "" }}
+              {{ $sessionsRequestURL := "" }}
+              {{ $sessionsCall := "" }}
+              {{ $sessions := "" }}
+              {{ $activeSessions := 0 }}
+
+              {{ if eq $mediaServer "plex" }}
+                {{ $sessionsRequestURL = concat $baseURL "/status/sessions" }}
+                {{ $sessionsCall = newRequest $sessionsRequestURL
+                  | withHeader "Accept" "application/json"
+                  | withHeader "X-Plex-Token" $apiKey
+                  | getResponse }}
+
+                {{ if $sessionsCall.JSON.Exists "MediaContainer" }}
+                  {{ $sessions = $sessionsCall.JSON.Array "MediaContainer.Metadata" }}
+                  {{ $activeSessions = len $sessions }}
+                {{ else }}
+                  {{ template "errorMsg" (concat "Could not fetch " $mediaServer " API.") }}
+                {{ end }}
+
+              {{ else if eq $mediaServer "tautulli" }}
+                {{ $sessionsRequestURL = concat $baseURL "/api/v2" }}
+                {{ $sessionsCall = newRequest $sessionsRequestURL
+                  | withParameter "apikey" $apiKey
+                  | withParameter "cmd" "get_activity"
+                  | withHeader "Accept" "application/json"
+                  | getResponse }}
+
+                {{ if eq $sessionsCall.Response.StatusCode 200 }}
+                  {{ $sessions = $sessionsCall.JSON.Array "response.data.sessions" }}
+                  {{ $activeSessions = len $sessions }}
+                {{ else }}
+                  {{ template "errorMsg" (concat "Could not fetch " $mediaServer " API.") }}
+                {{ end }}
+
+              {{ else if or (eq $mediaServer "jellyfin") (eq $mediaServer "emby") }}
+                {{ $sessionsRequestURL = concat $baseURL "/Sessions" }}
+                {{ $sessionsCall = newRequest $sessionsRequestURL
+                  | withParameter "api_key" $apiKey
+                  | withParameter "activeWithinSeconds" "30"
+                  | withHeader "Accept" "application/json"
+                  | getResponse }}
+
+                {{ if eq $sessionsCall.Response.StatusCode 200 }}
+                  {{ $sessions = $sessionsCall.JSON.Array "" }}
+                  {{ if eq $mediaServer "emby" }}
+                    {{ range $session := $sessions }}
+                      {{ if $session.Bool "PlayState.CanSeek" }}
+                        {{ $activeSessions = 1 }}
+                        {{ break }}
+                      {{ end }}
+                    {{ end }}
+                  {{ else }}
+                    {{ $activeSessions = len $sessions }}
+                  {{ end }}
+                {{ else }}
+                  {{ template "errorMsg" (concat "Could not fetch " $mediaServer " API.") }}
+                {{ end }}
+              {{ end }}
+
+              {{ if and (eq $sessionsCall.Response.StatusCode 200) (eq $activeSessions 0) }}
+                <p>Nothing is playing right now.</p>
+              {{ else }}
+
+                <style>
+                  .media-server-session-container--grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                  }
+                  @media (max-width: 768px) {
+                    .media-server-session-container--grid {
+                      display: flex;
+                      flex-direction: column;
+                    }
+                  }
+                  .media-server-progress-container {
+                    height: 1rem;
+                    max-width: 32rem;
+                    border: 1px solid var(--color-text-base);
+                    border-radius: var(--border-radius);
+                    overflow: hidden;
+                  }
+                  .media-server-progress-bar {
+                    height: 100%;
+                    background: var(--color-primary);
+                    border-radius: 3px;
+                    transition: width 1s linear;
+                  }
+                  @keyframes progress-animation { to { width: 100%; } }
+                </style>
+
+                <div class="gap-10 {{ if $isSmallColumn }}flex flex-column{{ else }}media-server-session-container--grid{{ end }}">
+                {{ range $i, $session := $sessions }}
+                  {{ $isClient := true }}
+                  {{ $isPlaying := false }}
+                  {{ $state := "playing" }}
+                  {{ $isMovie := false }}
+                  {{ $isShows := false }}
+                  {{ $isMusic := false }}
+                  {{ $userName := "" }}
+                  {{ $title := "" }}
+                  {{ $showTitle := "" }}
+                  {{ $showSeason := "" }}
+                  {{ $showEpisode := "" }}
+                  {{ $artist := "" }}
+                  {{ $albumTitle := "" }}
+                  {{ $thumbURL := "" }}
+                  {{ $now := now | formatTime "15:04:05" | parseLocalTime "15:04:05" }}
+                  {{ $duration := 0 }}
+                  {{ $offset := 0 }}
+                  {{ $remainingSeconds := 0 }}
+
+                  {{ if eq $mediaServer "plex" }}
+                    {{ $isPlaying = eq ($session.String "Player.state") "playing" }}
+                    {{ if not $isPlaying }}
+                      {{ $state = "paused"}}
+                    {{ end }}
+
+                    {{ $mediaType := $session.String "type" }}
+                    {{ $isMovie = eq $mediaType "movie" }}
+                    {{ $isShows = eq $mediaType "episode" }}
+                    {{ $isMusic = eq $mediaType "track" }}
+
+                    {{ $userName = $session.String "User.title" }}
+                    {{ $title = $session.String "title" }}
+                    {{ $showTitle = $session.String "grandparentTitle" }}
+                    {{ $showSeason = $session.String "parentIndex" }}
+                    {{ $showEpisode = $session.String "index" }}
+                    {{ $artist = $session.String "grandparentTitle" }}
+                    {{ $albumTitle = $session.String "parentTitle" }}
+
+                    {{ $thumbID := $session.String "thumb" }}
+                    {{ if or $isShows $isMusic }}
+                      {{ $thumbID = $session.String "parentThumb" }}
+                    {{ end }}
+                    {{ $thumbURL = concat $baseURL $thumbID "?X-Plex-Token=" $apiKey }}
+
+                    {{ $duration = $session.Float "duration" }}
+                    {{ $offset = $session.Float "viewOffset" }}
+                    {{ $remainingSeconds = div (sub $duration $offset) 1000 | toInt }}
+                  {{ else if eq $mediaServer "tautulli" }}
+                    {{ $isPlaying = eq ($session.String "state") "playing" }}
+                    {{ if not $isPlaying }}
+                      {{ $state = "paused"}}
+                    {{ end }}
+
+                    {{ $mediaType := $session.String "media_type" }}
+                    {{ $isMovie = eq $mediaType "movie" }}
+                    {{ $isShows = eq $mediaType "episode" }}
+                    {{ $isMusic = eq $mediaType "track" }}
+
+                    {{ $userName = $session.String "user" }}
+                    {{ $title = $session.String "title" }}
+                    {{ $showTitle = $session.String "grandparent_title" }}
+                    {{ $showSeason = $session.String "parent_media_index" }}
+                    {{ $showEpisode = $session.String "media_index" }}
+                    {{ $artist = $session.String "grandparent_title" }}
+                    {{ $albumTitle = $session.String "parent_title" }}
+
+                    {{ $thumbID := $session.String "thumb" }}
+                    {{ if or $isShows $isMusic }}
+                      {{ $thumbID = $session.String "parent_thumb" }}
+                    {{ end }}
+                    {{ $thumbURL = concat $baseURL "/api/v2?apikey=" $apiKey "&cmd=pms_image_proxy&img=" $thumbID }}
+
+                    {{ $duration = $session.Float "duration" }}
+                    {{ $offset = $session.Float "view_offset" }}
+                    {{ $remainingSeconds = div (sub $duration $offset) 1000 | toInt }}
+                  {{ else if or (eq $mediaServer "jellyfin") (eq $mediaServer "emby") }}
+                    {{ if eq $mediaServer "emby" }}
+                      {{ $isClient = $session.Bool "PlayState.CanSeek" }}
+                    {{ end }}
+                    {{ $isPlaying = and ($session.Exists "NowPlayingItem") (not ($session.Bool "PlayState.IsPaused")) }}
+                    {{ if not $isPlaying }}
+                      {{ $state = "paused"}}
+                    {{ end }}
+
+                    {{ $mediaType := $session.String "NowPlayingItem.Type" }}
+                    {{ $isMovie = eq $mediaType "Movie" }}
+                    {{ $isShows = eq $mediaType "Episode" }}
+                    {{ $isMusic = eq $mediaType "Audio" }}
+
+                    {{ $userName = $session.String "UserName" }}
+                    {{ $title = $session.String "NowPlayingItem.Name" }}
+                    {{ $showTitle = $session.String "NowPlayingItem.SeriesName" }}
+                    {{ $showSeason = $session.String "NowPlayingItem.ParentIndexNumber" }}
+                    {{ $showEpisode = $session.String "NowPlayingItem.IndexNumber" }}
+                    {{ $artist = $session.String "NowPlayingItem.AlbumArtist" }}
+                    {{ $albumTitle = $session.String "NowPlayingItem.Album" }}
+
+                    {{ $thumbID := $session.String "NowPlayingItem.Id" }}
+                    {{ if $isShows }}
+                      {{ $thumbID = $session.String "NowPlayingItem.ParentId" }}
+                    {{ end }}
+                    {{ $thumbURL = concat $baseURL "/Items/" $thumbID "/Images/Primary?api_key=" $apiKey }}
+
+                    {{ $duration = $session.Float "NowPlayingItem.RunTimeTicks" }}
+                    {{ $offset = $session.Float "PlayState.PositionTicks" }}
+                    {{ $remainingSeconds = div (sub $duration $offset) 10000000 | toInt }}
+                  {{ end }}
+
+                  {{ $progress := mul 100 (div $offset $duration) | toInt }}
+                  {{ $endTime := $now.Add (duration (printf "%ds" $remainingSeconds)) | formatTime $timeFormat }}
+
+                  {{ $showInfoFormat := concat "Season " $showSeason " Episode " $showEpisode}}
+                  {{ if $isCompact }}
+                    {{ $showInfoFormat = concat "S" $showSeason "E" $showEpisode}}
+                  {{ end }}
+
+                  {{ if and $isClient (or $isPlaying $showPaused) }}
+                  <div class="card gap-5">
+                    <div class="flex items-center gap-10 size-h3">
+                      <span class="color-primary">{{ $userName }}</span>
+                      {{ if eq $playState "text" }}
+                        <span {{ if $isPlaying }}class="color-primary"{{ end }}>
+                          [{{ $state }}]
+                        </span>
+                      {{ else if eq $playState "indicator" }}
+                        <style>
+                          .media-server-indicator {
+                            height: .7rem;
+                            width: .7rem;
+                            border-radius: 100%;
+                            {{ if $isPlaying }}
+                              animation: pulse 5s infinite;
+                              background: var(--color-primary);
+                            {{ else }}
+                              background: var(--color-text-base-muted);
+                            {{ end }}
+                          }
+                          @keyframes pulse {
+                            0% { box-shadow: 0 0 0 0 var(--color-text-base); }
+                            40% { box-shadow: 0 0 0 4px transparent; }
+                            100% { box-shadow: 0 0 0 4px transparent; }
+                          }
+                        </style>
+                        <div class="media-server-indicator"></div>
+                      {{ end }}
+                    </div>
+
+                    <hr class="margin-bottom-5" />
+
+                    <div class="flex items-center gap-10" style="align-items: stretch;">
+                      {{ if $showThumbnail }}
+                        <img src="{{ $thumbURL | safeURL }}"
+                          alt="{{ $title }} thumbnail"
+                          class="shrink-0"
+                          loading="lazy"
+                          style="
+                            max-width: 7.5rem;
+                            border: 2px solid var(--color-primary);
+                            border-radius: var(--border-radius);
+                            object-fit: cover;
+                            {{ if and $isCompact (not $fullThumbnail) }} aspect-ratio: 1; {{ end }} "
+                        />
+                      {{ end }}
+                      <ul class="flex flex-column grow justify-evenly" style="width: 0;">
+                        {{ if $isCompact }}
+                          {{ if $isShows }}
+                            <ul class="list-horizontal-text flex-nowrap">
+                              <li class="shrink-0">{{ concat "S" $showSeason "E" $showEpisode }}</li>
+                              <li class="text-truncate">{{ $showTitle }}</li>
+                            </ul>
+                          {{ else if $isMusic }}
+                            <ul class="list-horizontal-text flex-nowrap">
+                              <li class="shrink-0">{{ $artist }}</li>
+                              <li class="text-truncate">{{ $albumTitle }}</li>
+                            </ul>
+                          {{ end }}
+                          <li class="text-truncate">{{ $title }}</li>
+                        {{ else }}
+                          {{ if $isShows }}
+                            <li>{{ $showTitle }}</li>
+                            <li>{{ concat "S" $showSeason "E" $showEpisode }}</li>
+                          {{ else if $isMusic }}
+                            <li>{{ $artist }}</li>
+                            <li>{{ $albumTitle }}</li>
+                          {{ end }}
+                          <li>{{ $title }}</li>
+                        {{ end }}
+
+                        <li>
+                          {{ if and $isPlaying $showProgressBar }}
+                            <div class="flex gap-10 items-center">
+                              <div class="media-server-progress-container grow">
+                                <div
+                                  class ="media-server-progress-bar"
+                                  data-progress="{{ $progress }}"
+                                  data-remaining="{{ $remainingSeconds }}"
+                                  style="
+                                    width: {{ $progress }}%;
+                                    animation: progress-animation {{ $remainingSeconds }}s linear forwards;"
+                                >
+                                </div>
+                              </div>
+                              {{ if $showProgressInfo }}
+                                <p>
+                                  {{ if and (not $isCompact) (not $isSmallColumn) }}
+                                    ends at 
+                                  {{ end }}
+                                  {{ $endTime }}
+                                </p>
+                              {{ end }}
+                            </div>
+                          {{ end }}
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  {{ end }}
+                {{ end }}
+              </div>
+              {{ end }}
+              {{ end }}
